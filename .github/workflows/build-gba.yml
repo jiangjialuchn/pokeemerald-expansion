@@ -14,10 +14,10 @@ jobs:
       - name: 安装编译工具链
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev
+          sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev pkg-config
 
       - name: 编译 pokeemerald.gba
-        run: make -j$(nproc)
+        run: make -j$(nproc) MODERN=1
 
       - name: 上传 .gba 文件供下载
         uses: actions/upload-artifact@v4
